@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  ghostmate-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ghostmate-ai-app
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - DEFAULT_GEMINI_MODEL=gemini-2.5-flash
+      - DATABASE_URL=sqlite:////app/data/ghostmate.db
+      - DEFAULT_MODE=autonomous
+      - GLOBAL_AI_ENABLED=true
+    volumes:
+      - ghostmate-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  ghostmate-data:
+    driver: local
